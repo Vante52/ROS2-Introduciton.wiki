@@ -397,6 +397,11 @@ Crea una nueva tortuga con posición y orientación inicial.
 ros2 service call /spawn turtlesim/srv/Spawn "{x: 2, y: 2, theta: 0.2, name: ''}"
 ```
 
+Cambia el color del lapiz de la tortuga
+```bash
+
+ros2 service call /turtle1/set_pen turtlesim/srv/SetPen "{r: 13, g: 19, b: 244, width: 5, off: 0}"
+```
 ## Ejemplo adicional de introspección
 
 Lanza una demo para observar services en ROS 2.
