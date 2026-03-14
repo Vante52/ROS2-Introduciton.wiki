@@ -25,38 +25,6 @@ Si usas **Humble**, reemplaza `jazzy` por `humble` en los comandos de instalaci�
 
 # Preparación
 
-## Source del entorno
-
-Carga el entorno de ROS 2 en la terminal actual.
-
-```bash
-source /opt/ros/jazzy/setup.bash
-```
-
-Si quieres hacerlo automático en cada terminal:
-
-```bash
-echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
-source ~/.bashrc
-```
-
-## Instalar turtlesim
-
-Instala la demo de `turtlesim`.
-
-```bash
-sudo apt update
-sudo apt install ros-jazzy-turtlesim
-```
-
-## Verificar instalación
-
-Muestra los ejecutables disponibles dentro del paquete `turtlesim`.
-
-```bash
-ros2 pkg executables turtlesim
-```
-
 ## Instalar rqt
 
 Instala las herramientas gráficas de `rqt`.
