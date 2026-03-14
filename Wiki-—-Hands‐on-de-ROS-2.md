@@ -123,9 +123,12 @@ source ~/ros2_ws/install/setup.bash
 Instala la demo de `turtlesim`.
 
 ```bash
+cd ~/ros2_ws/src
+git clone -b jazzy https://github.com/ros/ros_tutorials.git
 cd ~/ros2_ws
+source /opt/ros/jazzy/setup.bash
 colcon build
-source ~/ros2_ws/install/setup.bash
+source install/setup.bash
 
 ```
 
