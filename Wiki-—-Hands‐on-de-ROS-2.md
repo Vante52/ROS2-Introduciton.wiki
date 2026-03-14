@@ -22,30 +22,99 @@ Si usas **Humble**, reemplaza `jazzy` por `humble` en los comandos de instalaci�
 ---
 
 # Preparación
+# Crear workspace
 
-## Source del entorno
+## Crear la carpeta del workspace
 
-Carga el entorno de ROS 2 en la terminal actual.
+Crea un workspace básico con su carpeta `src`.
 
 ```bash
-source /opt/ros/jazzy/setup.bash
+mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws
 ```
 
-Si quieres hacerlo automático en cada terminal:
+## Compilar el workspace
+
+Genera las carpetas de compilación e instalación del workspace.
 
 ```bash
-echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
+colcon build
+```
+
+## Cargar el workspace
+
+Activa el overlay del workspace en la terminal actual.
+
+```bash
+source ~/ros2_ws/install/setup.bash
+```
+
+## Agregar el workspace al bashrc
+
+Hace que el workspace se cargue automáticamente en nuevas terminales.
+
+```bash
+echo "source ~/ros2_ws/install/setup.bash" >> ~/.bashrc
 source ~/.bashrc
+# Crear paquete
+
+## Ir a la carpeta `src`
+
+Los paquetes nuevos se crean dentro de `src`.
+
+```bash
+cd ~/ros2_ws/src
 ```
+
+## Crear un paquete Python
+
+Crea un paquete usando `ament_python`.
+
+```bash
+ros2 pkg create --build-type ament_python --license Apache-2.0 my_py_pkg
+```
+
+## Crear un paquete C++
+
+Crea un paquete usando `ament_cmake`.
+
+```bash
+ros2 pkg create --build-type ament_cmake --license Apache-2.0 my_cpp_pkg
+```
+
+## Crear un paquete con nodo de ejemplo
+
+También puedes crear un paquete con un nodo inicial.
+
+```bash
+ros2 pkg create --build-type ament_python --license Apache-2.0 --node-name my_node my_demo_pkg
+```
+
+## Volver a compilar el workspace
+
+Compila el workspace para que el nuevo paquete quede disponible.
+
+```bash
+cd ~/ros2_ws
+colcon build
+source ~/ros2_ws/install/setup.bash
+```
+
+---
 
 ## Instalar turtlesim
 
 Instala la demo de `turtlesim`.
 
 ```bash
-sudo apt update
-sudo apt install ros-jazzy-turtlesim
+cd ~/ros2_ws
+colcon build
+source ~/ros2_ws/install/setup.bash
+
 ```
+
+---
+
 
 ## Verificar instalación
 
@@ -423,6 +492,6 @@ Configura el `ROS_DOMAIN_ID` para separar este sistema ROS 2 de otros en la mism
 export ROS_DOMAIN_ID=7
 ```
 
-## Recuerda...
+## Nota básica
 
 Dos sistemas ROS 2 solo se descubren entre sí si comparten el mismo `ROS_DOMAIN_ID`.
