@@ -1,5 +1,3 @@
-# Wiki — Hands-on de ROS 2
-
 Esta wiki reúne únicamente la parte práctica de la clase de **Introducción a ROS 2**.
 
 Aquí encontrarás comandos básicos para explorar el sistema usando **turtlesim**, `rqt` y la CLI de `ros2`.
@@ -494,3 +492,20 @@ export ROS_DOMAIN_ID=7
 ## Nota básica
 
 Dos sistemas ROS 2 solo se descubren entre sí si comparten el mismo `ROS_DOMAIN_ID`.
+
+---
+
+# Subir el contenido del workspace a GitHub
+
+Si quieres inicializar Git en tu workspace actual y subir **solo lo que tienes en `src`** al repositorio remoto, puedes hacerlo así.
+
+## Inicializar Git y conectar el remoto
+
+Ubícate en la raíz del workspace:
+
+```bash
+cd ~/ros2_ws/src/
+git init
+git branch -M main
+git remote add origin https://github.com/Vante52/ROS2-Introduciton.git
+```
