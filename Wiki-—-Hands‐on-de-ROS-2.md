@@ -495,7 +495,7 @@ Dos sistemas ROS 2 solo se descubren entre sí si comparten el mismo `ROS_DOMAIN
 
 ---
 
-# Subir el contenido del workspace a GitHub
+# BONUS - Subir el contenido del workspace a GitHub
 
 Si quieres inicializar Git en tu workspace actual y subir **solo lo que tienes en `src`** al repositorio remoto, puedes hacerlo así.
 
