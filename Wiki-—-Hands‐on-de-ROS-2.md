@@ -7,12 +7,14 @@ Aquí encontrarás comandos básicos para explorar el sistema usando **turtlesim
 ## Contenido
 
 1. [Preparación](#preparación)
-2. [rqt graph](#rqt-graph)
-3. [Nodos](#nodos)
-4. [Tópicos](#tópicos)
-5. [Services](#services)
-6. [Parámetros](#parámetros)
-7. [ROS Domain ID](#ros-domain-id)
+2. [Crear workspace](#crear-workspace)
+3. [Crear paquete](#crear-paquete)
+4. [rqt graph](#rqt-graph)
+5. [Nodos](#nodos)
+6. [Tópicos](#tópicos)
+7. [Services](#services)
+8. [Parámetros](#parámetros)
+9. [ROS Domain ID](#ros-domain-id)
 
 ## Nota
 
@@ -22,6 +24,50 @@ Si usas **Humble**, reemplaza `jazzy` por `humble` en los comandos de instalaci�
 ---
 
 # Preparación
+
+## Source del entorno
+
+Carga el entorno de ROS 2 en la terminal actual.
+
+```bash
+source /opt/ros/jazzy/setup.bash
+```
+
+Si quieres hacerlo automático en cada terminal:
+
+```bash
+echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+```
+
+## Instalar turtlesim
+
+Instala la demo de `turtlesim`.
+
+```bash
+sudo apt update
+sudo apt install ros-jazzy-turtlesim
+```
+
+## Verificar instalación
+
+Muestra los ejecutables disponibles dentro del paquete `turtlesim`.
+
+```bash
+ros2 pkg executables turtlesim
+```
+
+## Instalar rqt
+
+Instala las herramientas gráficas de `rqt`.
+
+```bash
+sudo apt update
+sudo apt install '~nros-jazzy-rqt*'
+```
+
+---
+
 # Crear workspace
 
 ## Crear la carpeta del workspace
@@ -56,6 +102,10 @@ Hace que el workspace se cargue automáticamente en nuevas terminales.
 ```bash
 echo "source ~/ros2_ws/install/setup.bash" >> ~/.bashrc
 source ~/.bashrc
+```
+
+---
+
 # Crear paquete
 
 ## Ir a la carpeta `src`
@@ -98,39 +148,6 @@ Compila el workspace para que el nuevo paquete quede disponible.
 cd ~/ros2_ws
 colcon build
 source ~/ros2_ws/install/setup.bash
-```
-
----
-
-## Instalar turtlesim
-
-Instala la demo de `turtlesim`.
-
-```bash
-cd ~/ros2_ws
-colcon build
-source ~/ros2_ws/install/setup.bash
-
-```
-
----
-
-
-## Verificar instalación
-
-Muestra los ejecutables disponibles dentro del paquete `turtlesim`.
-
-```bash
-ros2 pkg executables turtlesim
-```
-
-## Instalar rqt
-
-Instala las herramientas gráficas de `rqt`.
-
-```bash
-sudo apt update
-sudo apt install '~nros-jazzy-rqt*'
 ```
 
 ---
